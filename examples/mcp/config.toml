@@ -30,6 +30,19 @@ server = "http://localhost:8000/mcp"
 type = "http_streamable"
 call_mcp_message = "Please hold on a few seconds while I am searching for an answer!"
 
+# Floo (remote): build and run production web apps with your agent.
+# Hosting, Postgres, auth, scheduled jobs and storage, managed through MCP.
+# Set api_key to your Floo API key (the FLOO_KEY value), which this
+# server entry uses as its Authorization: Bearer credential.
+# Docs: https://getfloo.com/docs/guides/mcp
+# With this entry, a voice user can ask the agent to create, deploy and
+# inspect Floo apps, and the Floo tools appear alongside the local ones.
+[[llm.mcp_server]]
+server = "https://api.getfloo.com/mcp"
+type = "http_streamable"
+api_key = "FLOO_KEY"
+call_mcp_message = "Please hold on a few seconds while I am working with your Floo apps!"
+
 [[llm.sys_prompts]]
 role = "system"
 content = """
